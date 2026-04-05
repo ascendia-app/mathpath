@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>mathpath | choose your path</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-white flex flex-col items-center py-12 px-6">
+
+    <h1 class="text-4xl font-black text-math-blue mb-2 tracking-tighter italic">mathpath</h1>
+    <p class="text-gray-400 font-bold mb-10 text-center uppercase tracking-widest text-sm">Select your syllabus path</p>
+
+    <div class="grid gap-6 w-full max-w-md">
+        
+        <button onclick="location.href='pure3.html'" class="course-card active-card">
+            <div class="card-content bg-math-blue">
+                <div class="flex justify-between items-start">
+                    <div class="text-3xl mb-2">∫</div>
+                    <span class="badge bg-[#ffffff33]">9 TOPICS</span>
+                </div>
+                <h3 class="text-xl font-black text-white">Pure Mathematics 3</h3>
+                <p class="text-sm text-white opacity-80 font-bold">Algebra, Trig & Calculus</p>
+            </div>
+            <div class="card-depth bg-math-blue-dark"></div>
+        </button>
+
+        <button onclick="location.href='stats1.html'" class="course-card active-card">
+            <div class="card-content bg-math-orange">
+                <div class="flex justify-between items-start">
+                    <div class="text-3xl mb-2">📊</div>
+                    <span class="badge bg-[#ffffff33]">5 TOPICS</span>
+                </div>
+                <h3 class="text-xl font-black text-white">Probability & Statistics 1</h3>
+                <p class="text-sm text-white opacity-80 font-bold">Data & Distributions</p>
+            </div>
+            <div class="card-depth bg-math-orange-dark"></div>
+        </button>
+
+        <div class="course-card locked-card">
+            <div class="card-content bg-math-gray">
+                <div class="flex justify-between items-start">
+                    <div class="text-3xl mb-2">📐</div>
+                    <span class="badge bg-gray-400 text-white">COMING SOON</span>
+                </div>
+                <h3 class="text-xl font-black text-gray-500">Pure Mathematics 1</h3>
+                <p class="text-sm text-gray-400 font-bold italic">Locked 🔒</p>
+            </div>
+            <div class="card-depth bg-math-gray-dark"></div>
+        </div>
+
+        <div class="course-card locked-card">
+            <div class="card-content bg-math-gray">
+                <div class="flex justify-between items-start">
+                    <div class="text-3xl mb-2">⚙️</div>
+                    <span class="badge bg-gray-400 text-white">COMING SOON</span>
+                </div>
+                <h3 class="text-xl font-black text-gray-500">Mechanics 1</h3>
+                <p class="text-sm text-gray-400 font-bold italic">Locked 🔒</p>
+            </div>
+            <div class="card-depth bg-math-gray-dark"></div>
+        </div>
+
+    </div>
+
+    <p class="mt-12 text-gray-300 font-black text-xs uppercase tracking-widest">Lahore Board & CAIE Edition</p>
+
+</body>
+</html>
