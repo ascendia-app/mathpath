@@ -1,0 +1,68 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Question {
+  id         String   @id @default(cuid())
+  topic      String
+  subtopic   String
+  question   String
+  difficulty String
+  year       Int?
+  paper      String?
+  tags       String[]
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([topic])
+  @@index([difficulty])
+  @@index([year])
+}
+
+model Trigger {
+  id        String   @id @default(cuid())
+  topic     String
+  pattern   String
+  thinking  String
+  tags      String[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([topic])
+}
+
+model DiagnosisHistory {
+  id           String   @id @default(cuid())
+  questionText String
+  primaryTopic String
+  payload      Json
+  createdAt    DateTime @default(now())
+
+  @@index([primaryTopic])
+  @@index([createdAt])
+}
+
+model RecognitionSession {
+  id              String   @id @default(cuid())
+  totalQuestions  Int
+  correct         Int
+  accuracy        Float
+  durationSeconds Int
+  createdAt       DateTime @default(now())
+
+  @@index([createdAt])
+}
+
+model UserPreferences {
+  id                  String   @id @default(cuid())
+  theme               String   @default("system")
+  reducedMotion       Boolean  @default(false)
+  preferredDifficulty String?
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+}
